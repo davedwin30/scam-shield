@@ -14,5 +14,9 @@ class TestDetector(unittest.TestCase):
         r = analyze("You have won 5,000,000 UGX! Claim at http://bit.ly/x")
         self.assertNotEqual(r["verdict"], "LOW RISK")
 
+    def test_account_blocked_threat(self):
+        r = analyze('Your MTN account will be blocked today, call this number urgently to verify')
+        self.assertNotEqual(r['verdict'], 'LOW RISK')
+
 if __name__ == "__main__":
     unittest.main()
