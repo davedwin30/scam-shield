@@ -7,6 +7,7 @@ RULES = [
     ("urgency", r"\b(urgent\w*|immediately|act now|expires? today)\b", 15),
     ("prize / lottery", r"\b(you (have )?won|winner|lottery|claim your)\b", 25),
     ("contains a link", r"https?://\S+|\bbit\.ly/\S+", 15),
+    ('account threat', r'\b(account|sim|line)\b.{0,40}\b(blocked|deactivated|closed|withheld)\b',30),
 ]
 
 def analyze(message: str) -> dict:
